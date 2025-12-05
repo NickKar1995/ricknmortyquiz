@@ -11,7 +11,7 @@ import { Label } from '@radix-ui/react-label'
 import { RadioGroup, RadioGroupItem } from '@/components/lists/radio-group'
 import { AspectRatio } from '@/components/aspect-ratio/aspect-ratio'
 
-export function QuizPage() {
+export default function QuizPage() {
   return (
     <div>
       <Card>

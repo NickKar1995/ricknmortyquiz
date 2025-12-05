@@ -1,12 +1,12 @@
 import './App.css'
-import {  QuizPage } from './features/quiz/components/quiz'
+import QuizPage from './features/quiz/components/quiz'
 
 function App() {
-    return (
-        <>
-            <QuizPage />
-        </>
-    )
+  return (
+    <>
+      <QuizPage />
+    </>
+  )
 }
 
 export default App
