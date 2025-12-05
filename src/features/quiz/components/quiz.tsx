@@ -1,6 +1,5 @@
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -10,41 +9,131 @@ import {
 import { Label } from '@radix-ui/react-label'
 import { RadioGroup, RadioGroupItem } from '@/components/lists/radio-group'
 import { AspectRatio } from '@/components/aspect-ratio/aspect-ratio'
-
+import { useCharacters } from '../hooks/use-characters'
+import { useState } from 'react'
+import { useQuiz } from '../hooks/use-quiz'
 export default function QuizPage() {
-  return (
-    <div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Card Title</CardTitle>
-          <CardDescription>Card Description</CardDescription>
-          <CardAction>Card Action</CardAction>
-        </CardHeader>
-        <CardContent>
-          <p>Card Content</p>
-          <AspectRatio ratio={16 / 9}>
-            <img src="..." alt="Image" className="rounded-md object-cover" />
-          </AspectRatio>
-        </CardContent>
-        <CardFooter>
-          <p>Card Footer</p>
-        </CardFooter>
-      </Card>
+  const [seed, setSeed] = useState(() => Date.now())
+  const {
+    selectedAnswer,
+    setSelectedAnswer,
+    score,
+    submitAnswer,
+    isAnswered,
+    isQuizComplete,
+    resetQuiz,
+  } = useQuiz()
 
-      <RadioGroup defaultValue="comfortable">
-        <div className="flex items-center gap-3">
-          <RadioGroupItem value="default" id="r1" />
-          <Label htmlFor="r1">Default</Label>
+  const {
+    data: characters,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useCharacters(5, seed)
+
+  if (isLoading)
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        Φόρτωση...
+      </div>
+    )
+  if (isError)
+    return (
+      <div className="flex items-center justify-center min-h-screen text-red-500">
+        Σφάλμα: {error?.message ?? 'unknown'}
+      </div>
+    )
+  console.log('isQuizComplete:', isQuizComplete)
+  if (isQuizComplete)
+    return (
+      <div>
+        Quiz Complete! Your score: {score}
+        <button
+          onClick={() => {
+            setSeed(Date.now())
+            resetQuiz()
+          }}
+        >
+          Restart Quiz
+        </button>
+      </div>
+    )
+  // Παίρνουμε τον πρώτο χαρακτήρα για την ερώτηση (προσωρινά)
+  const currentCharacter = characters?.[0]
+  if (!currentCharacter) return <div>Δεν βρέθηκαν χαρακτήρες</div>
+
+  return (
+    <div className="min-h-screen bg-background p-4 md:p-8">
+      <div className="max-w-2xl mx-auto space-y-6">
+        {/* Header */}
+        <div className="text-center space-y-2">
+          <h1 className="text-3xl md:text-4xl font-bold text-primary">
+            Rick and Morty Quiz
+          </h1>
+          <p className="text-muted-foreground">
+            Ποιος είναι αυτός ο χαρακτήρας;
+          </p>
         </div>
-        <div className="flex items-center gap-3">
-          <RadioGroupItem value="comfortable" id="r2" />
-          <Label htmlFor="r2">Comfortable</Label>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Ερώτηση 1 από 5</CardTitle>
+            <CardDescription>
+              Μάντεψε τον χαρακτήρα από την εικόνα
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Character Image */}
+            <div className="w-full max-w-md mx-auto">
+              <AspectRatio ratio={1}>
+                <img
+                  src={currentCharacter.image}
+                  alt="Mystery character"
+                  className="rounded-lg object-cover w-full h-full border-2 border-border shadow-md"
+                />
+              </AspectRatio>
+            </div>
+
+            {/* Answer Options */}
+            <RadioGroup
+              value={selectedAnswer}
+              onValueChange={setSelectedAnswer}
+            >
+              {characters?.map((char) => (
+                <div
+                  key={char.id}
+                  className="flex items-center gap-3 p-4 rounded-lg border-2 border-border hover:border-primary/50 transition-colors"
+                >
+                  <RadioGroupItem value={char.name} id={char.name} />
+                  <Label htmlFor={char.name} className="flex-1 cursor-pointer">
+                    {char.name}
+                  </Label>
+                </div>
+              ))}
+            </RadioGroup>
+          </CardContent>
+          <CardFooter className="flex justify-between items-center">
+            <div className="text-sm text-muted-foreground">
+              Score: {score} / 5
+            </div>
+            <button
+              onClick={() => submitAnswer(currentCharacter.name)}
+              className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+            >
+              Submit Answer
+            </button>
+          </CardFooter>
+        </Card>
+
+        {/* Debug Info - αφαίρεσε αργότερα */}
+        <div className="text-xs text-muted-foreground">
+          <p>Loaded {characters?.length} characters</p>
+          <p>
+            Current: {currentCharacter.name} (ID: {currentCharacter.id})
+          </p>
         </div>
-        <div className="flex items-center gap-3">
-          <RadioGroupItem value="compact" id="r3" />
-          <Label htmlFor="r3">Compact</Label>
-        </div>
-      </RadioGroup>
+      </div>
     </div>
   )
 }
