@@ -1,10 +1,10 @@
 import './App.css'
-import { LandingPage } from './features/landing-page/components/landing-page'
+import {  QuizPage } from './features/quiz/components/quiz'
 
 function App() {
     return (
         <>
-            <LandingPage />
+            <QuizPage />
         </>
     )
 }
