@@ -67,7 +67,7 @@ export default function QuizPage() {
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <h1 className="text-3xl md:text-4xl font-bold text-primary-foreground">
+          <h1 className="text-3xl md:text-4xl font-bold text-primary">
             Rick and Morty Quiz
           </h1>
           <p className="text-muted-foreground">
@@ -104,7 +104,7 @@ export default function QuizPage() {
               {characters?.map((char) => (
                 <div
                   key={char.id}
-                  className="flex items-center gap-3 p-4 rounded-lg border-2 border-border hover:border-primary/50 transition-colors"
+                  className="flex items-center gap-3  p-4 rounded-lg border-2 border-border hover:border-primary/50 transition-colors"
                 >
                   <RadioGroupItem value={char.name} id={char.name} />
                   <Label htmlFor={char.name} className="flex-1 cursor-pointer">
@@ -123,7 +123,7 @@ export default function QuizPage() {
                 submitAnswer(currentCharacter.name)
                 setSeed(Date.now())
               }}
-              className="px-6 py-2 bg-primary text-primary-foreground border-2 border-border rounded-lg  hover:border-primary/50"
+              className="px-6 py-2 bg-primary-foreground text-primary border-2 border-border rounded-lg  hover:border-primary/50"
             >
               Submit Answer
             </Button>
