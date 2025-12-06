@@ -12,25 +12,24 @@ import { AspectRatio } from '@/components/aspect-ratio/aspect-ratio'
 import { useCharacters } from '../hooks/use-characters'
 import { useState } from 'react'
 import { useQuiz } from '../hooks/use-quiz'
+import { ModeToggle } from '@/components/mode-toggle/mode-toggle'
+import { Button } from '@/components/button/button'
+
 export default function QuizPage() {
   const [seed, setSeed] = useState(() => Date.now())
   const {
-    selectedAnswer,
     setSelectedAnswer,
-    score,
+    resetQuiz,
     submitAnswer,
+    selectedAnswer,
+    score,
     isAnswered,
     isQuizComplete,
-    resetQuiz,
+    currentQuestionIndex,
+    totalQuestions,
   } = useQuiz()
 
-  const {
-    data: characters,
-    isLoading,
-    isError,
-    error,
-    refetch,
-  } = useCharacters(5, seed)
+  const { data: characters, isLoading, isError, error } = useCharacters(5, seed)
 
   if (isLoading)
     return (
@@ -44,7 +43,6 @@ export default function QuizPage() {
         Σφάλμα: {error?.message ?? 'unknown'}
       </div>
     )
-  console.log('isQuizComplete:', isQuizComplete)
   if (isQuizComplete)
     return (
       <div>
@@ -65,10 +63,11 @@ export default function QuizPage() {
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-8">
+      <ModeToggle />
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <h1 className="text-3xl md:text-4xl font-bold text-primary">
+          <h1 className="text-3xl md:text-4xl font-bold text-primary-foreground">
             Rick and Morty Quiz
           </h1>
           <p className="text-muted-foreground">
@@ -78,7 +77,9 @@ export default function QuizPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Ερώτηση 1 από 5</CardTitle>
+            <CardTitle>
+              Ερώτηση {currentQuestionIndex + 1} από {totalQuestions}
+            </CardTitle>
             <CardDescription>
               Μάντεψε τον χαρακτήρα από την εικόνα
             </CardDescription>
@@ -115,14 +116,17 @@ export default function QuizPage() {
           </CardContent>
           <CardFooter className="flex justify-between items-center">
             <div className="text-sm text-muted-foreground">
-              Score: {score} / 5
+              Score: {score} / {totalQuestions}
             </div>
-            <button
-              onClick={() => submitAnswer(currentCharacter.name)}
-              className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+            <Button
+              onClick={() => {
+                submitAnswer(currentCharacter.name)
+                setSeed(Date.now())
+              }}
+              className="px-6 py-2 bg-primary text-primary-foreground border-2 border-border rounded-lg  hover:border-primary/50"
             >
               Submit Answer
-            </button>
+            </Button>
           </CardFooter>
         </Card>
 

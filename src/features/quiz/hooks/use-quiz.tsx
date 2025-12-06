@@ -13,11 +13,11 @@ export function useQuiz() {
   const isQuizComplete = currentQuestionIndex >= totalQuestions
 
   const submitAnswer = (correctAnswer: string) => {
-    console.log(selectedAnswer, correctAnswer)
+    console.log(selectedAnswer, correctAnswer, currentQuestionIndex)
     if (selectedAnswer === correctAnswer) {
       setScore((prev) => prev + 1)
     }
-    setCurrentQuestionIndex((prev) => prev + 1) 
+    setCurrentQuestionIndex((prev) => prev + 1)
     setIsAnswered(true)
   }
 
@@ -32,9 +32,11 @@ export function useQuiz() {
     score,
     selectedAnswer,
     isAnswered,
+    totalQuestions,
     setSelectedAnswer,
     submitAnswer,
     resetQuiz,
     isQuizComplete,
+    currentQuestionIndex,
   }
 }

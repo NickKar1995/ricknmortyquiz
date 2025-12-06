@@ -8,10 +8,10 @@ import { useMemo } from 'react'
  * useCharacters
  * @param count: πόσοι χαρακτήρες θέλεις (π.χ. 5)
  * @param seed: κάθε φορά που αλλάζει το seed γίνεται refetch — βολικό για "Play Again"
- * options: επιπλέον react-query options override
  */
 export function useCharacters(count = 5, seed?: string | number) {
   const ids = useMemo(() => randomIds(count), [count, seed])
+  console.log('seed', seed)
 
   return useQuery<RMCharacter[], Error>({
     queryKey: ['characters', ids, seed],
