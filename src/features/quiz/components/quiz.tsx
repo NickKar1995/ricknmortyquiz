@@ -21,12 +21,15 @@ export default function QuizPage() {
     setSelectedAnswer,
     resetQuiz,
     submitAnswer,
+    nextQuestion,
+    getOptionClass,
+    isCorrect,
     selectedAnswer,
     score,
-    isAnswered,
     isQuizComplete,
     currentQuestionIndex,
     totalQuestions,
+    isAnswered,
   } = useQuiz()
 
   const {
@@ -36,7 +39,13 @@ export default function QuizPage() {
     error,
     questions,
   } = useCharacters(25, 5, seed)
-
+  const handleQuestions = () => {
+    if (!isAnswered) {
+      submitAnswer(currentCharacter.name)
+      return
+    }
+    nextQuestion()
+  }
   if (isLoading)
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -63,13 +72,16 @@ export default function QuizPage() {
         </button>
       </div>
     )
-  // Παίρνουμε τον πρώτο χαρακτήρα για την ερώτηση (προσωρινά)
+
   const currentCharacter = questions[currentQuestionIndex][0]
   if (!currentCharacter) return <div>Δεν βρέθηκαν χαρακτήρες</div>
 
   return (
     <div className="min-h-screen bg-background p-4 md:p-8">
-      <ModeToggle />
+      <div className="p-3 md:p-1 flex justify-end">
+        <ModeToggle />
+      </div>
+
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
@@ -107,31 +119,45 @@ export default function QuizPage() {
               value={selectedAnswer}
               onValueChange={setSelectedAnswer}
             >
-              {questions?.[currentQuestionIndex].map((char) => (
-                <div
-                  key={char.id}
-                  className="flex items-center gap-3  p-4 rounded-lg border-2 border-border hover:border-primary/50 transition-colors"
-                >
-                  <RadioGroupItem value={char.name} id={char.name} />
-                  <Label htmlFor={char.name} className="flex-1 cursor-pointer">
-                    {char.name}
-                  </Label>
-                </div>
-              ))}
+              {questions?.[currentQuestionIndex].map((char) => {
+                const optionClass = getOptionClass(
+                  char.name,
+                  currentCharacter.name
+                )
+
+                return (
+                  <div
+                    key={char.id}
+                    className={`flex items-center gap-3 p-4 rounded-lg border-2 border-border transition-colors ${optionClass}`}
+                  >
+                    <RadioGroupItem
+                      value={char.name}
+                      id={char.name}
+                      disabled={isAnswered}
+                    />
+                    <Label
+                      htmlFor={char.name}
+                      className="flex-1 cursor-pointer"
+                    >
+                      {char.name}
+                    </Label>
+                  </div>
+                )
+              })}
             </RadioGroup>
           </CardContent>
           <CardFooter className="flex justify-between items-center">
             <div className="text-sm text-muted-foreground">
               Score: {score} / {totalQuestions}
             </div>
+
             <Button
               onClick={() => {
-                submitAnswer(currentCharacter.name)
-                // setSeed(Date.now())
+                handleQuestions()
               }}
               className="px-6 py-2 bg-primary-foreground text-primary border-2 border-border rounded-lg  hover:border-primary/50"
             >
-              Submit Answer
+              {!isAnswered ? 'Submit Answer' : 'Continue'}
             </Button>
           </CardFooter>
         </Card>
