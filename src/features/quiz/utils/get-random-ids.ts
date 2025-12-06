@@ -1,4 +1,4 @@
-const MAX_CHARACTER_ID = 826 
+const MAX_CHARACTER_ID = 826
 
 export function randomIds(count: number) {
   const set = new Set<number>()

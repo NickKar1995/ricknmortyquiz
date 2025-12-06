@@ -28,6 +28,7 @@ export function useQuiz() {
     setSelectedAnswer(null)
   }
 
+
   return {
     score,
     selectedAnswer,

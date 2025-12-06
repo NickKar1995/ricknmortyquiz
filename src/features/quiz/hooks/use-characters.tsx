@@ -9,12 +9,26 @@ import { useMemo } from 'react'
  * @param count: πόσοι χαρακτήρες θέλεις (π.χ. 5)
  * @param seed: κάθε φορά που αλλάζει το seed γίνεται refetch — βολικό για "Play Again"
  */
-export function useCharacters(count = 5, seed?: string | number) {
+export function useCharacters(
+  count = 25,
+  charsPerQuestion = 5,
+  seed?: string | number
+) {
   const ids = useMemo(() => randomIds(count), [count, seed])
-  console.log('seed', seed)
-
-  return useQuery<RMCharacter[], Error>({
+  const { data, isLoading, isError, error } = useQuery<RMCharacter[], Error>({
     queryKey: ['characters', ids, seed],
     queryFn: () => fetchCharactersByIds(ids),
   })
+
+  const questions = useMemo(() => {
+    if (!data || data.length === 0) return []
+    const result: RMCharacter[][] = []
+    for (let i = 0; i < data.length; i += charsPerQuestion) {
+      result.push(data.slice(i, i + charsPerQuestion))
+    }
+    return result
+  }, [data, charsPerQuestion])
+
+
+  return { questions, data, isLoading, isError, error }
 }

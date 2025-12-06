@@ -29,7 +29,13 @@ export default function QuizPage() {
     totalQuestions,
   } = useQuiz()
 
-  const { data: characters, isLoading, isError, error } = useCharacters(5, seed)
+  const {
+    data: characters,
+    isLoading,
+    isError,
+    error,
+    questions,
+  } = useCharacters(25, 5, seed)
 
   if (isLoading)
     return (
@@ -58,7 +64,7 @@ export default function QuizPage() {
       </div>
     )
   // Παίρνουμε τον πρώτο χαρακτήρα για την ερώτηση (προσωρινά)
-  const currentCharacter = characters?.[0]
+  const currentCharacter = questions[currentQuestionIndex][0]
   if (!currentCharacter) return <div>Δεν βρέθηκαν χαρακτήρες</div>
 
   return (
@@ -101,7 +107,7 @@ export default function QuizPage() {
               value={selectedAnswer}
               onValueChange={setSelectedAnswer}
             >
-              {characters?.map((char) => (
+              {questions?.[currentQuestionIndex].map((char) => (
                 <div
                   key={char.id}
                   className="flex items-center gap-3  p-4 rounded-lg border-2 border-border hover:border-primary/50 transition-colors"
@@ -121,7 +127,7 @@ export default function QuizPage() {
             <Button
               onClick={() => {
                 submitAnswer(currentCharacter.name)
-                setSeed(Date.now())
+                // setSeed(Date.now())
               }}
               className="px-6 py-2 bg-primary-foreground text-primary border-2 border-border rounded-lg  hover:border-primary/50"
             >
