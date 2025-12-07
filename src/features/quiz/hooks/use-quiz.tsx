@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useCharacters } from './use-characters'
 
 /**
  * useQuiz
  * Returns quiz state and handlers
  */
 export function useQuiz() {
+  const [seed, setSeed] = useState(() => Date.now())
   const [score, setScore] = useState(0)
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
@@ -12,6 +14,12 @@ export function useQuiz() {
   const [isCorrect, setIsCorrect] = useState(false)
   const totalQuestions = 5
   const isQuizComplete = currentQuestionIndex >= totalQuestions
+  let currentCharacter = null
+  const { isLoading, isError, error, questions } = useCharacters(25, 5, seed)
+  if (questions.length !== 0) {
+    const q = questions[currentQuestionIndex]
+    currentCharacter = q.options[q.correctIndex]
+  }
 
   const submitAnswer = (correctAnswer: string) => {
     if (isAnswered) return
@@ -61,6 +69,12 @@ export function useQuiz() {
     currentQuestionIndex,
     isAnswered,
     isCorrect,
+    isLoading,
+    isError,
+    error,
+    questions,
+    currentCharacter,
+    setSeed,
     setIsAnswered,
     setSelectedAnswer,
     nextQuestion,

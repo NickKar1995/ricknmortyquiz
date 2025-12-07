@@ -14,6 +14,7 @@ A dynamic quiz application built with modern React that tests your knowledge of 
 ## Tech Stack
 
 - **[React 19.2.0](https://react.dev/)** - Latest React with modern hooks and patterns
+- **[React Compiler](https://react.dev/learn/react-compiler)** - Automatically optimizes your React application by handling memoization for you, eliminating the need for manual useMemo, useCallback, and React.memo.
 - **[TypeScript](https://www.typescriptlang.org/)** - Type safety and better developer experience
 - **[Vite](https://vite.dev/)** - Fast build tool and dev server
 - **[TanStack Query v5](https://tanstack.com/query/latest)** - Powerful data fetching and caching

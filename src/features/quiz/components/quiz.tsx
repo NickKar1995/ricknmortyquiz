@@ -17,32 +17,29 @@ import { Button } from '@/components/button/button'
 import type { RMCharacter } from '../types/RMCharacter'
 
 export default function QuizPage() {
-  const [seed, setSeed] = useState(() => Date.now())
   const {
     setSelectedAnswer,
     resetQuiz,
     submitAnswer,
     nextQuestion,
     getOptionClass,
+    setSeed,
     selectedAnswer,
     score,
     isQuizComplete,
     currentQuestionIndex,
     totalQuestions,
     isAnswered,
-  } = useQuiz()
-
-  const {
-    data: characters,
     isLoading,
     isError,
     error,
     questions,
-  } = useCharacters(25, 5, seed)
+    currentCharacter,
+  } = useQuiz()
 
   const handleQuestions = () => {
     if (!isAnswered) {
-      submitAnswer(currentCharacter.name)
+      submitAnswer(currentCharacter!.name)
       return
     }
     nextQuestion()
@@ -84,8 +81,6 @@ export default function QuizPage() {
         </Card>
       </div>
     )
-  const q = questions[currentQuestionIndex]
-  const currentCharacter = q.options[q.correctIndex]
   if (!currentCharacter) return <div>Δεν βρέθηκαν χαρακτήρες</div>
 
   return (
@@ -131,31 +126,33 @@ export default function QuizPage() {
               value={selectedAnswer}
               onValueChange={setSelectedAnswer}
             >
-              {questions[currentQuestionIndex].options.map((char: RMCharacter) => {
-                const optionClass = getOptionClass(
-                  char.name,
-                  currentCharacter.name
-                )
+              {questions[currentQuestionIndex].options.map(
+                (char: RMCharacter) => {
+                  const optionClass = getOptionClass(
+                    char.name,
+                    currentCharacter.name
+                  )
 
-                return (
-                  <div
-                    key={char.id}
-                    className={`flex items-center gap-3 p-4 rounded-lg border-2 border-border transition-colors ${optionClass}`}
-                  >
-                    <RadioGroupItem
-                      value={char.name}
-                      id={char.name}
-                      disabled={isAnswered}
-                    />
-                    <Label
-                      htmlFor={char.name}
-                      className="flex-1 cursor-pointer"
+                  return (
+                    <div
+                      key={char.id}
+                      className={`flex items-center gap-3 p-4 rounded-lg border-2 border-border transition-colors ${optionClass}`}
                     >
-                      {char.name}
-                    </Label>
-                  </div>
-                )
-              })}
+                      <RadioGroupItem
+                        value={char.name}
+                        id={char.name}
+                        disabled={isAnswered}
+                      />
+                      <Label
+                        htmlFor={char.name}
+                        className="flex-1 cursor-pointer"
+                      >
+                        {char.name}
+                      </Label>
+                    </div>
+                  )
+                }
+              )}
             </RadioGroup>
           </CardContent>
           <CardFooter className="flex justify-between items-center">
@@ -176,7 +173,7 @@ export default function QuizPage() {
 
         {/* Debug Info - αφαίρεσε αργότερα */}
         <div className="text-xs text-muted-foreground">
-          <p>Loaded {characters?.length} characters</p>
+          {/* <p>Loaded {characters?.length} characters</p> */}
           <p>
             Current: {currentCharacter.name} (ID: {currentCharacter.id})
           </p>

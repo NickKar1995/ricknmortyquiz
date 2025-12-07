@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchCharactersByIds } from '../api/fetch-characters'
 import type { RMCharacter } from '../types/RMCharacter'
 import { randomIds } from '../utils/get-random-ids'
-import { useMemo, useState } from 'react'
 
 /**
  * useCharacters
