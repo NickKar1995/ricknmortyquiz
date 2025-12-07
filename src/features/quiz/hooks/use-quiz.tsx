@@ -14,7 +14,6 @@ export function useQuiz() {
   const isQuizComplete = currentQuestionIndex >= totalQuestions
 
   const submitAnswer = (correctAnswer: string) => {
-    console.log(selectedAnswer, correctAnswer, currentQuestionIndex)
     if (isAnswered) return // αποφυγή double submit
     if (selectedAnswer === correctAnswer) {
       setIsCorrect(true)

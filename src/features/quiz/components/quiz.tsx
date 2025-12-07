@@ -60,16 +60,27 @@ export default function QuizPage() {
     )
   if (isQuizComplete)
     return (
-      <div>
-        Quiz Complete! Your score: {score}
-        <button
-          onClick={() => {
-            setSeed(Date.now())
-            resetQuiz()
-          }}
-        >
-          Restart Quiz
-        </button>
+      <div className="p-6 md:p-0 h-screen flex justify-center items-center">
+        <Card className="p-6 w-full max-w-2xl ">
+          <CardHeader className=" flex flex-col items-center gap-1">
+            <CardTitle>Quiz Τέλος! Σκορ: {score}</CardTitle>
+            <CardDescription>Άλλη μία προσπάθεια;</CardDescription>
+          </CardHeader>
+          <CardFooter className="flex flex-col gap-2">
+            <div className="text-sm text-muted-foreground">
+              Score: {score} / {totalQuestions}
+            </div>
+            <Button
+              onClick={() => {
+                setSeed(Date.now())
+                resetQuiz()
+              }}
+              className="px-6 py-2 bg-primary-foreground text-primary border-2 border-border rounded-lg  hover:border-primary/50"
+            >
+              Restart Quiz
+            </Button>
+          </CardFooter>
+        </Card>
       </div>
     )
 
