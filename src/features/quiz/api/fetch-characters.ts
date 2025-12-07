@@ -6,6 +6,5 @@ export async function fetchCharactersByIds(ids: number[]) {
   //! Εδω μετα ενα error log service θα ηταν καλο
   if (!res.ok) throw new Error('Failed fetching characters')
   const data = await res.json()
-  // API επιστρέφει object για single id, array για πολλά — normalize σε array
   return Array.isArray(data) ? (data as RMCharacter[]) : [data as RMCharacter]
 }

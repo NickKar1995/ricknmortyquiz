@@ -1,8 +1,8 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 
 /**
  * useQuiz
- * returns quiz state and handlers
+ * Returns quiz state and handlers
  */
 export function useQuiz() {
   const [score, setScore] = useState(0)
@@ -14,7 +14,7 @@ export function useQuiz() {
   const isQuizComplete = currentQuestionIndex >= totalQuestions
 
   const submitAnswer = (correctAnswer: string) => {
-    if (isAnswered) return // αποφυγή double submit
+    if (isAnswered) return
     if (selectedAnswer === correctAnswer) {
       setIsCorrect(true)
       setScore((prev) => prev + 1)
@@ -37,27 +37,21 @@ export function useQuiz() {
     setIsAnswered(false)
   }
 
-  const getOptionStatus = useCallback(
-    (optionName: string, correctName: string) => {
-      if (!isAnswered) return 'neutral'
-      if (optionName === correctName) return 'correct'
-      if (optionName === selectedAnswer) return 'wrong'
-      return 'faded'
-    },
-    [isAnswered, selectedAnswer]
-  )
+  const getOptionStatus = (optionName: string, correctName: string) => {
+    if (!isAnswered) return 'neutral'
+    if (optionName === correctName) return 'correct'
+    if (optionName === selectedAnswer) return 'wrong'
+    return 'faded'
+  }
 
-  const getOptionClass = useCallback(
-    (optionName: string, correctName: string) => {
-      const status = getOptionStatus(optionName, correctName)
-      if (status === 'correct')
-        return 'bg-green-50 border-green-400 text-green-800'
-      if (status === 'wrong') return 'bg-red-50 border-red-400 text-red-800'
-      if (status === 'faded') return 'opacity-60'
-      return 'hover:border-primary/50'
-    },
-    [getOptionStatus]
-  )
+  const getOptionClass = (optionName: string, correctName: string) => {
+    const status = getOptionStatus(optionName, correctName)
+    if (status === 'correct')
+      return 'bg-green-50 border-green-400 text-green-800'
+    if (status === 'wrong') return 'bg-red-50 border-red-400 text-red-800'
+    if (status === 'faded') return 'opacity-60'
+    return 'hover:border-primary/50'
+  }
 
   return {
     score,

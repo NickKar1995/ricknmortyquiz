@@ -14,6 +14,7 @@ import { useState } from 'react'
 import { useQuiz } from '../hooks/use-quiz'
 import { ModeToggle } from '@/components/mode-toggle/mode-toggle'
 import { Button } from '@/components/button/button'
+import type { RMCharacter } from '../types/RMCharacter'
 
 export default function QuizPage() {
   const [seed, setSeed] = useState(() => Date.now())
@@ -23,7 +24,6 @@ export default function QuizPage() {
     submitAnswer,
     nextQuestion,
     getOptionClass,
-    isCorrect,
     selectedAnswer,
     score,
     isQuizComplete,
@@ -39,6 +39,7 @@ export default function QuizPage() {
     error,
     questions,
   } = useCharacters(25, 5, seed)
+
   const handleQuestions = () => {
     if (!isAnswered) {
       submitAnswer(currentCharacter.name)
@@ -83,8 +84,8 @@ export default function QuizPage() {
         </Card>
       </div>
     )
-
-  const currentCharacter = questions[currentQuestionIndex][0]
+  const q = questions[currentQuestionIndex]
+  const currentCharacter = q.options[q.correctIndex]
   if (!currentCharacter) return <div>Δεν βρέθηκαν χαρακτήρες</div>
 
   return (
@@ -130,7 +131,7 @@ export default function QuizPage() {
               value={selectedAnswer}
               onValueChange={setSelectedAnswer}
             >
-              {questions?.[currentQuestionIndex].map((char) => {
+              {questions[currentQuestionIndex].options.map((char: RMCharacter) => {
                 const optionClass = getOptionClass(
                   char.name,
                   currentCharacter.name

@@ -2,12 +2,12 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchCharactersByIds } from '../api/fetch-characters'
 import type { RMCharacter } from '../types/RMCharacter'
 import { randomIds } from '../utils/get-random-ids'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
 /**
  * useCharacters
  * @param count: πόσοι χαρακτήρες θέλεις (π.χ. 5)
- * @param seed: κάθε φορά που αλλάζει το seed γίνεται refetch — βολικό για "Play Again"
+ * @param seed: κάθε φορά που αλλάζει το seed γίνεται refetch
  */
 export function useCharacters(
   count = 25,
@@ -15,19 +15,29 @@ export function useCharacters(
   seed?: string | number
 ) {
   const ids = randomIds(count)
+
   const { data, isLoading, isError, error } = useQuery<RMCharacter[], Error>({
     queryKey: ['characters', ids, seed],
     queryFn: () => fetchCharactersByIds(ids),
   })
 
-  const questions = useMemo(() => {
-    if (!data || data.length === 0) return []
-    const result: RMCharacter[][] = []
-    for (let i = 0; i < data.length; i += charsPerQuestion) {
-      result.push(data.slice(i, i + charsPerQuestion))
-    }
-    return result
-  }, [data, charsPerQuestion])
+  const questions: { options: RMCharacter[]; correctIndex: number }[] = []
 
-  return { questions, data, isLoading, isError, error }
+  if (data && data.length > 0) {
+    for (let i = 0; i < data.length; i += charsPerQuestion) {
+      const correctIndex = Math.floor(Math.random() * charsPerQuestion) // 0..len-1
+      questions.push({
+        options: data.slice(i, i + charsPerQuestion),
+        correctIndex,
+      })
+    }
+  }
+
+  return {
+    questions,
+    data,
+    isLoading,
+    isError,
+    error,
+  }
 }
