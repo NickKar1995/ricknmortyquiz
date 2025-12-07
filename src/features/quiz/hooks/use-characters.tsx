@@ -14,7 +14,7 @@ export function useCharacters(
   charsPerQuestion = 5,
   seed?: string | number
 ) {
-  const ids = useMemo(() => randomIds(count), [count, seed])
+  const ids = randomIds(count)
   const { data, isLoading, isError, error } = useQuery<RMCharacter[], Error>({
     queryKey: ['characters', ids, seed],
     queryFn: () => fetchCharactersByIds(ids),
@@ -28,7 +28,6 @@ export function useCharacters(
     }
     return result
   }, [data, charsPerQuestion])
-
 
   return { questions, data, isLoading, isError, error }
 }
