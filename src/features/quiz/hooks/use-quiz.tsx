@@ -8,14 +8,16 @@ import { useCharacters } from './use-characters'
 export function useQuiz() {
   const [seed, setSeed] = useState(() => Date.now())
   const [score, setScore] = useState(0)
+  const { isLoading, isError, error, questions } = useCharacters(25, 5, seed)
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [isAnswered, setIsAnswered] = useState(false)
   const [isCorrect, setIsCorrect] = useState(false)
+
   const totalQuestions = 5
   const isQuizComplete = currentQuestionIndex >= totalQuestions
   let currentCharacter = null
-  const { isLoading, isError, error, questions } = useCharacters(25, 5, seed)
+  
   if (questions.length !== 0) {
     const q = questions[currentQuestionIndex]
     currentCharacter = q.options[q.correctIndex]
@@ -55,9 +57,9 @@ export function useQuiz() {
   const getOptionClass = (optionName: string, correctName: string) => {
     const status = getOptionStatus(optionName, correctName)
     if (status === 'correct')
-      return 'bg-green-50 border-green-400 text-green-800'
-    if (status === 'wrong') return 'bg-red-50 border-red-400 text-red-800'
-    if (status === 'faded') return 'opacity-60'
+      return 'status-correct'
+    if (status === 'wrong') return 'status-wrong'
+    if (status === 'faded') return 'status-faded'
     return 'hover:border-primary/50'
   }
 
