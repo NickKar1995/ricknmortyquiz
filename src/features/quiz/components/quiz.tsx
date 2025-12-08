@@ -9,21 +9,18 @@ import {
 import { Label } from '@radix-ui/react-label'
 import { RadioGroup, RadioGroupItem } from '@/components/lists/radio-group'
 import { AspectRatio } from '@/components/aspect-ratio/aspect-ratio'
-import { useCharacters } from '../hooks/use-characters'
-import { useState } from 'react'
 import { useQuiz } from '../hooks/use-quiz'
 import { ModeToggle } from '@/components/mode-toggle/mode-toggle'
 import { Button } from '@/components/button/button'
 import type { RMCharacter } from '../types/RMCharacter'
+import { useClassOptions } from '../hooks/use-classOptions'
 
 export default function QuizPage() {
   const {
     setSelectedAnswer,
     resetQuiz,
-    submitAnswer,
-    nextQuestion,
-    getOptionClass,
     setSeed,
+    handleQuestions,
     selectedAnswer,
     score,
     isQuizComplete,
@@ -37,15 +34,11 @@ export default function QuizPage() {
     currentCharacter,
   } = useQuiz()
 
-  const handleQuestions = () => {
-    if (!isAnswered) {
-      submitAnswer(currentCharacter!.name)
-      return
-    }
-    nextQuestion()
-  }
+  const { getOptionClass } = useClassOptions(isAnswered, selectedAnswer)
+
   if (isLoading)
     return (
+      // * Εδω μπορεί να αντικατασταθεί με skeleton
       <div className="flex items-center justify-center min-h-screen">
         Φόρτωση...
       </div>

@@ -127,4 +127,8 @@
   .status-faded {
     @apply opacity-60;
   }
+
+  .status-neutral {
+    @apply hover:border-primary/50;
+  }
 }

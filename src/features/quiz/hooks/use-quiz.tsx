@@ -17,7 +17,7 @@ export function useQuiz() {
   const totalQuestions = 5
   const isQuizComplete = currentQuestionIndex >= totalQuestions
   let currentCharacter = null
-  
+
   if (questions.length !== 0) {
     const q = questions[currentQuestionIndex]
     currentCharacter = q.options[q.correctIndex]
@@ -47,20 +47,12 @@ export function useQuiz() {
     setIsAnswered(false)
   }
 
-  const getOptionStatus = (optionName: string, correctName: string) => {
-    if (!isAnswered) return 'neutral'
-    if (optionName === correctName) return 'correct'
-    if (optionName === selectedAnswer) return 'wrong'
-    return 'faded'
-  }
-
-  const getOptionClass = (optionName: string, correctName: string) => {
-    const status = getOptionStatus(optionName, correctName)
-    if (status === 'correct')
-      return 'status-correct'
-    if (status === 'wrong') return 'status-wrong'
-    if (status === 'faded') return 'status-faded'
-    return 'hover:border-primary/50'
+  const handleQuestions = () => {
+    if (!isAnswered) {
+      submitAnswer(currentCharacter!.name)
+      return
+    }
+    nextQuestion()
   }
 
   return {
@@ -82,6 +74,6 @@ export function useQuiz() {
     nextQuestion,
     submitAnswer,
     resetQuiz,
-    getOptionClass,
+    handleQuestions,
   }
 }
