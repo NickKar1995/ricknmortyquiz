@@ -24,7 +24,6 @@ export function useQuiz() {
   }
 
   const submitAnswer = (correctAnswer: string) => {
-    console.log(selectedAnswer, 'correct', correctAnswer)
     if (isAnswered) return
     if (selectedAnswer === correctAnswer) {
       setIsCorrect(true)
