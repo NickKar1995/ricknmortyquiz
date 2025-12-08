@@ -3,7 +3,7 @@ import { useCharacters } from './use-characters'
 
 /**
  * useQuiz
- * Returns quiz state and handlers
+ * Returns Quiz state and handlers
  */
 export function useQuiz() {
   const [seed, setSeed] = useState(() => Date.now())
@@ -18,12 +18,13 @@ export function useQuiz() {
   const isQuizComplete = currentQuestionIndex >= totalQuestions
   let currentCharacter = null
 
-  if (questions.length !== 0) {
+  if (questions.length > 0 && currentQuestionIndex < questions.length) {
     const q = questions[currentQuestionIndex]
     currentCharacter = q.options[q.correctIndex]
   }
 
   const submitAnswer = (correctAnswer: string) => {
+    console.log(selectedAnswer, 'correct', correctAnswer)
     if (isAnswered) return
     if (selectedAnswer === correctAnswer) {
       setIsCorrect(true)
@@ -49,7 +50,7 @@ export function useQuiz() {
 
   const handleQuestions = () => {
     if (!isAnswered) {
-      submitAnswer(currentCharacter!.name)
+      submitAnswer(String(currentCharacter!.id))
       return
     }
     nextQuestion()

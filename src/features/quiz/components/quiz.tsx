@@ -103,7 +103,6 @@ export default function QuizPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            {/* Character Image */}
             <div className="w-full max-w-md mx-auto">
               <AspectRatio ratio={1}>
                 <img
@@ -114,7 +113,6 @@ export default function QuizPage() {
               </AspectRatio>
             </div>
 
-            {/* Answer Options */}
             <RadioGroup
               value={selectedAnswer}
               onValueChange={setSelectedAnswer}
@@ -122,22 +120,22 @@ export default function QuizPage() {
               {questions[currentQuestionIndex].options.map(
                 (char: RMCharacter) => {
                   const optionClass = getOptionClass(
-                    char.name,
-                    currentCharacter.name
+                    String(char.id),
+                    String(currentCharacter.id)
                   )
 
                   return (
                     <div
-                      key={char.id}
+                      key={String(char.id)}
                       className={`flex items-center gap-3 p-4 rounded-lg border-2 border-border transition-colors ${optionClass}`}
                     >
                       <RadioGroupItem
-                        value={char.name}
-                        id={char.name}
+                        value={String(char.id)}
+                        id={String(char.id)}
                         disabled={isAnswered}
                       />
                       <Label
-                        htmlFor={char.name}
+                        htmlFor={String(char.name)}
                         className="flex-1 cursor-pointer"
                       >
                         {char.name}
@@ -163,14 +161,6 @@ export default function QuizPage() {
             </Button>
           </CardFooter>
         </Card>
-
-        {/* Debug Info - αφαίρεσε αργότερα */}
-        <div className="text-xs text-muted-foreground">
-          {/* <p>Loaded {characters?.length} characters</p> */}
-          <p>
-            Current: {currentCharacter.name} (ID: {currentCharacter.id})
-          </p>
-        </div>
       </div>
     </div>
   )
